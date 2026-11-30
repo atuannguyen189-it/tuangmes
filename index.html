@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GMES - H&amp;S TECH | Quản lý giao nhận</title>
+<style>
+:root{--ink:#0b1f16;--mut:#4f6b5c;--bg:#f3f7f4;--card:#ffffff;--line:#dbe7df;--g1:#0f766e;--g2:#1d4ed8;--ac:#15803d;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.hero{background:linear-gradient(135deg,#062e3a 0%,#0b3d91 55%,#1d4ed8 100%);color:#fff;padding:56px 20px 72px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07)}
+.wrap{max-width:960px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.12em;font-size:14px;opacity:.95}
+.logo{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font:800 18px system-ui;letter-spacing:0}
+h1{font-size:40px;line-height:1.15;margin:26px 0 10px;letter-spacing:.01em}
+.lead{font-size:18px;max-width:620px;opacity:.92;margin:0 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.badge.ver{background:#fde68a;color:#78350f;border-color:#fde68a}
+section{padding:44px 0}
+.sec-title{font-size:26px;margin:0 0 6px}
+.sec-sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.feat .ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-bottom:12px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+.dl{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:720px){.dl{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,50,30,.06)}
+.card h3{margin:0;font-size:20px}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--ac);background:#dcfce7;border-radius:999px;padding:3px 10px}
+.card p{margin:0;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;min-height:48px;margin-top:auto}
+.btn.alt{background:var(--g2)}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 66px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--g1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step h4{margin:0 0 4px;font-size:16px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px 18px;color:#78350f;font-size:15px;margin-top:18px}
+.foot{background:#0b1f16;color:#c9dcd0;padding:28px 20px;text-align:center;font-size:14px}
+.foot a{color:#fff}
+code{background:rgba(15,118,110,.1);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo">H&amp;S</span><span>H&amp;S TECH SOLUTIONS</span></div>
+    <h1>GMES - H&amp;S TECH</h1>
+    <p class="lead">Ứng dụng quản lý nhập, xuất, trả hàng và giao nhận giữa các bộ phận. Đồng bộ thời gian thực, có chat nội bộ và tự cập nhật phiên bản mới.</p>
+    <div class="badges">
+      <span class="badge ver">Phiên bản hiện tại: V1.1.6</span>
+      <span class="badge">Android · Windows</span>
+      <span class="badge">Đồng bộ qua Internet</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">Tính năng chính</h2>
+    <p class="sec-sub">Mọi thao tác kho được ghi nhận, có người chịu trách nhiệm và có lịch sử đối chiếu.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic" style="background:#0f766e">N</div><h3>Nhập, xuất, trả hàng</h3><p>Ghi theo ca, model, item, code và số lượng. Mã code được kiểm tra đúng định dạng.</p></div>
+      <div class="feat"><div class="ic" style="background:#1d4ed8">G</div><h3>Phiếu giao nhận</h3><p>Chuyển hàng giữa các bộ phận. Bên nhận xác nhận trước khi giao dịch hoàn tất.</p></div>
+      <div class="feat"><div class="ic" style="background:#7c3aed">S</div><h3>Chỉnh sửa có xác nhận</h3><p>Bộ phận liên quan xác nhận mọi thay đổi. Lịch sử chỉnh sửa được lưu đầy đủ.</p></div>
+      <div class="feat"><div class="ic" style="background:#d97706">L</div><h3>Lịch sử và tổng hợp</h3><p>Lọc theo bộ phận, ca, ngày. Tổng hợp toàn hạng mục, xuất Excel để kiểm tra.</p></div>
+      <div class="feat"><div class="ic" style="background:#db2777">C</div><h3>Chat nội bộ</h3><p>Nhóm, đổi tên, xóa nhóm, gửi nhiều ảnh. Tin nhắn tự động xóa sau 7 ngày.</p></div>
+      <div class="feat"><div class="ic" style="background:#16a34a">T</div><h3>Thông báo và cập nhật</h3><p>Thông báo chuông, rung, popup. Tự báo khi có bản mới từ GitHub Releases.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec-title">Tải về</h2>
+    <p class="sec-sub">Mã nguồn và bản phát hành được đặt tại kho Production-hs trên GitHub.</p>
+    <div class="dl">
+      <div class="card">
+        <span class="tag">Điện thoại Android</span>
+        <h3>Ứng dụng Android (APK)</h3>
+        <p>Tải file <code>app-debug.apk</code> trực tiếp từ kho, rồi cài lên điện thoại. Cho phép cài ứng dụng từ nguồn ngoài khi điện thoại hỏi.</p>
+        <a class="btn" href="https://github.com/atuannguyen189-it/Production-hs/blob/main/app-debug.apk">Tải APK từ GitHub</a>
+      </div>
+      <div class="card">
+        <span class="tag">Máy tính Windows</span>
+        <h3>Ứng dụng Windows (EXE)</h3>
+        <p>Vào mục Releases của kho, chọn bản mới nhất và tải file <code>.exe</code> đính kèm.</p>
+        <a class="btn alt" href="https://github.com/atuannguyen189-it/Production-hs/releases">Xem các bản phát hành</a>
+      </div>
+    </div>
+    <div class="note"><strong>Lưu ý quyền truy cập:</strong> kho GitHub là kho riêng tư. Bạn cần được cấp quyền truy cập của tài khoản <code>atuannguyen189-it</code> thì mới tải được file. Liên hệ quản trị để được cấp quyền.</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec-title">Bắt đầu nhanh</h2>
+    <p class="sec-sub">Các bước cài đặt cơ bản.</p>
+    <div class="steps">
+      <div class="step"><h4>Tải và cài đặt</h4><p>Tải file theo đúng nền tảng của bạn và cài lên máy.</p></div>
+      <div class="step"><h4>Đăng nhập</h4><p>Dùng tài khoản do quản trị cấp. Tài khoản Admin có toàn quyền quản lý.</p></div>
+      <div class="step"><h4>Thiết lập bộ phận</h4><p>Vào mục Cài đặt, Tài khoản để tạo tài khoản cho từng bộ phận, kèm chức vụ.</p></div>
+      <div class="step"><h4>Bật thông báo</h4><p>Vào Cài đặt, Thông báo để chọn loại thông báo, chuông và rung.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <h3 style="margin:0">Kết nối máy chủ</h3>
+      <p style="margin:0;color:var(--mut)">Thông tin kết nối đồng bộ dữ liệu giữa các máy. Nhập mật khẩu để xem.</p>
+      <div id="gate">
+        <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit">
+        <button class="btn" type="button" id="openBtn" style="width:100%;margin-top:10px">Mở</button>
+        <p id="gmsg" style="margin:8px 0 0;color:#b91c1c;font-size:14px;min-height:18px"></p>
+      </div>
+      <div id="cfg" hidden>
+        <label style="font-size:14px;color:var(--mut)">Web API Key</label>
+        <input readonly id="ckey" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:14px">
+        <label style="font-size:14px;color:var(--mut);margin-top:10px;display:block">Database URL</label>
+        <input readonly id="cdb" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);font:inherit;font-size:14px">
+        <button class="btn alt" type="button" id="copyBtn" style="width:100%;margin-top:12px">Sao chép cả hai</button>
+        <p id="cmsg" style="margin:8px 0 0;color:var(--mut);font-size:14px;min-height:18px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>Tạo bởi Tuấn Hust · <a href="tel:0969846222">0969846222</a></div>
+  <div style="margin-top:6px">© H&amp;S TECH SOLUTIONS</div>
+</footer>
+
+<script>
+(function(){
+  var KEY="AIzaSyAgtr6V7wNxVfwBJJqnpq_gyP-Tkvfsseg";
+  var DB="https://hs-tech-production-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var g=document.getElementById("gate"),c=document.getElementById("cfg"),pw=document.getElementById("pw"),gm=document.getElementById("gmsg");
+  function open(){
+    if(pw.value==="1989"){
+      document.getElementById("ckey").value=KEY;
+      document.getElementById("cdb").value=DB;
+      g.hidden=true;c.hidden=false;gm.textContent="";
+    }else{gm.textContent="Sai mật khẩu";pw.value="";pw.focus();}
+  }
+  document.getElementById("openBtn").addEventListener("click",open);
+  pw.addEventListener("keydown",function(e){if(e.key==="Enter")open()});
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var t="Web API Key: "+KEY+"\nDatabase URL: "+DB;
+    var msg=document.getElementById("cmsg");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){msg.textContent="Đã sao chép";},function(){msg.textContent="Không sao chép được, hãy chọn và sao chép thủ công";});
+    }else{msg.textContent="Trình duyệt không hỗ trợ sao chép, hãy chọn và sao chép thủ công";}
+  });
+})();
+</script>
+</body>
+</html>
