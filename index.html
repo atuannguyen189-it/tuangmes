@@ -56,7 +56,7 @@ code{background:rgba(15,118,110,.1);padding:1px 6px;border-radius:6px;font-size:
     <h1>GMES - H&amp;S TECH</h1>
     <p class="lead">Ứng dụng quản lý nhập, xuất, trả hàng và giao nhận giữa các bộ phận. Đồng bộ thời gian thực, có chat nội bộ và tự cập nhật phiên bản mới.</p>
     <div class="badges">
-      <span class="badge ver">Phiên bản hiện tại: V1.1.6</span>
+      <span class="badge ver" id="verBadge">Phiên bản hiện tại</span>
       <span class="badge">Android · Windows</span>
       <span class="badge">Đồng bộ qua Internet</span>
     </div>
@@ -86,14 +86,14 @@ code{background:rgba(15,118,110,.1);padding:1px 6px;border-radius:6px;font-size:
       <div class="card">
         <span class="tag">Điện thoại Android</span>
         <h3>Ứng dụng Android (APK)</h3>
-        <p>Tải file <code>app-debug.apk</code> trực tiếp từ kho, rồi cài lên điện thoại. Cho phép cài ứng dụng từ nguồn ngoài khi điện thoại hỏi.</p>
-        <a class="btn" href="https://github.com/atuannguyen189-it/tuangmes/blob/main/app-debug.apk">Tải APK từ GitHub</a>
+        <p>Bấm nút để tải file APK của bản mới nhất, rồi cài lên điện thoại. Cho phép cài ứng dụng từ nguồn ngoài khi điện thoại hỏi.</p>
+        <a class="btn" id="dlApk" href="https://github.com/atuannguyen189-it/tuangmes/releases/latest">Tải APK cho Android</a>
       </div>
       <div class="card">
         <span class="tag">Máy tính Windows</span>
         <h3>Ứng dụng Windows (EXE)</h3>
-        <p>Vào mục Releases của kho, chọn bản mới nhất và tải file <code>.exe</code> đính kèm.</p>
-        <a class="btn alt" href="https://github.com/atuannguyen189-it/tuangmes/releases">Xem các bản phát hành</a>
+        <p>Bấm nút để tải file EXE của bản mới nhất, chạy trực tiếp trên máy Windows.</p>
+        <a class="btn alt" id="dlExe" href="https://github.com/atuannguyen189-it/tuangmes/releases/latest">Tải EXE cho Windows</a>
       </div>
     </div>
     <div class="note"><strong>Lưu ý quyền truy cập:</strong> kho GitHub là kho riêng tư. Bạn cần được cấp quyền truy cập của tài khoản <code>atuannguyen189-it</code> thì mới tải được file. Liên hệ quản trị để được cấp quyền.</div>
@@ -153,6 +153,23 @@ code{background:rgba(15,118,110,.1);padding:1px 6px;border-radius:6px;font-size:
     }else{gm.textContent="Sai mật khẩu";pw.value="";pw.focus();}
   }
   document.getElementById("openBtn").addEventListener("click",open);
+  /* Lấy bản phát hành mới nhất từ GitHub: nút APK trỏ tới file .apk, nút EXE trỏ tới file .exe */
+  (function(){
+    var REPO="atuannguyen189-it/tuangmes";
+    fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(j){
+      var v=String(j.tag_name||"").replace(/^v/i,"");
+      if(v){document.getElementById("verBadge").textContent="Phiên bản hiện tại: V"+v;}
+      var assets=j.assets||[];
+      var apk=assets.filter(function(a){return /\.apk$/i.test(a.name)})[0];
+      var exe=assets.filter(function(a){return /\.exe$/i.test(a.name)})[0];
+      if(apk){var b=document.getElementById("dlApk");b.href=apk.browser_download_url;b.setAttribute("download",apk.name);}
+      if(exe){var e=document.getElementById("dlExe");e.href=exe.browser_download_url;e.setAttribute("download",exe.name);}
+    })
+    .catch(function(){/* giữ link trang Releases nếu không lấy được */});
+  })();
+
   pw.addEventListener("keydown",function(e){if(e.key==="Enter")open()});
   document.getElementById("copyBtn").addEventListener("click",function(){
     var t="Web API Key: "+KEY+"\nDatabase URL: "+DB;
